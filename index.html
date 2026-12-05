@@ -218,7 +218,14 @@
     <div id="puzzle-board"></div>
 
     <script>
-        const TOTAL_PUZZLES = 74;
+        // 76 est la même image que 80, en plus petite résolution.
+        // 77 et 78 sont des copies exactes de 63 et 64.
+        const SKIPPED_IMAGES = [76, 77, 78];
+        const PUZZLE_IDS = [];
+        for (let n = 1; n <= 90; n++) {
+            if (!SKIPPED_IMAGES.includes(n)) PUZZLE_IDS.push(n);
+        }
+        const TOTAL_PUZZLES = PUZZLE_IDS.length;
         const GRID_SIZE = 3;
 
         let currentPuzzle = 1;
@@ -238,7 +245,7 @@
 
         // Remplacez LIEN_VERS_VOS_IMAGES par votre vrai chemin
         function getImagePath(puzzleNumber) {
-            return `images/image_${puzzleNumber}.jpg`;
+            return `images/image_${PUZZLE_IDS[puzzleNumber - 1]}.jpg`;
         }
 
         // --- CALCUL RESPONSIVE : 80% de la largeur, sans dépasser la hauteur dispo ---
